@@ -35,6 +35,7 @@ La página tiene dos partes: **Inicio**, que presenta el proyecto, y el **Explor
 | **Analítica** (`#analitica`) | Doce gráficos sobre territorio, tiempo y desempeño del modelo, con los mismos filtros del mapa. |
 | **Historial** (`#historial`) | Casos notificados por año. |
 | **Evidencia** (`#evidencia`) | Métodos comparados, vigencia de cada fuente y límites conocidos. |
+| **Asistente** (botón «¿Dudas? Pregúntame») | Chat que explica cada parte de la página en palabras sencillas y responde «¿cómo está mi distrito?» con el pronóstico vigente. |
 
 En todas las vistas se elige la **semana de corte** (la última semana con datos que se usa) y la **anticipación** (de 1 a 4 semanas hacia adelante).
 
@@ -132,6 +133,8 @@ assets/
   js/app.js                Lógica principal: mapa, fichas, tablas y gráficos
   js/ux2026.js             Filtros en cascada, acercamiento del mapa, analítica y estado de fuentes
   js/efectos.js            Capa visual: navegación por páginas, ficha sencilla, gráfico de más afectados y título animado
+  js/chatbot.js            Asistente de ayuda (chat) que explica la página y consulta el pronóstico vigente
+  css/chatbot.css          Estilos del asistente
   fonts/                   IBM Plex Sans, Sans Condensed y Mono (archivos locales, licencia OFL)
   img/                     Foto del banner, ícono, favicon y capturas de cada vista
 data/
@@ -145,6 +148,22 @@ netlify.toml               Cabeceras de caché para Netlify
 ```
 
 El modelo, el entrenamiento, el servidor local y las pruebas viven en el paquete completo del proyecto (`DengueCast_Codigo_Datos_Documentacion`), que no forma parte de este repositorio.
+
+## Asistente de ayuda
+
+En todas las páginas aparece, abajo a la derecha, el botón **«¿Dudas? Pregúntame»** (con un zancudo). Abre un chat pensado para vecinos y para quien entra por primera vez:
+
+- **Habla como una persona:** entiende frases completas como *«hola, ¿cómo estará Chulucanas? ¿qué debo de hacer?»* (saludo + lugar + pedido) y responde primero lo que le importa al vecino: el riesgo en palabras simples y **qué puede hacer en su casa**, según el nivel. El detalle técnico queda en «Ver detalle técnico».
+- **Tarjeta del lugar:** nivel, casos esperados, botones de **1 a 4 semanas** que actualizan la tarjeta y un gráfico de las últimas 12 semanas más el pronóstico. Botón para verlo en el mapa.
+- **Recuerda tu distrito** (*«vivo en Castilla»*) en este navegador; luego basta *«¿cómo está mi distrito?»*.
+- **Compara lugares** (*«compara Castilla y Sullana»*), sugiere distritos mientras se escribe, tolera errores de tipeo (*«castila»*) y entiende seguimientos (*«¿y a 4 semanas?»*).
+- **Preguntas cotidianas:** fiebre (con prioridad y atención especial a niños), síntomas, qué hacer si ya tienes dengue, si da dos veces, vacuna (Qdenga, 10 a 20 años en regiones priorizadas según el MINSA 2026), embarazo y niños, contagio, a qué hora pica, repelente, fumigación, abate, viajes, por qué hay tanto dengue este año y cuándo bajaría.
+- **Lista interactiva «Revisar mi casa paso a paso»** con casillas y barra de avance.
+- **Explica la página:** cada sección, color y término; *«Explícame esta pantalla»* responde según la vista abierta.
+- **Dictado por voz** donde el navegador lo permite (Chrome, Edge).
+- **Funciona sin servidor ni claves**: corre en el navegador con los mismos datos de `data/`, no envía lo que se escribe a ningún lado y no da diagnósticos médicos.
+
+Para agregar o cambiar respuestas, edita la lista `KB` en `assets/js/chatbot.js`: cada entrada tiene sus frases clave (`keys`, sin tildes) y su respuesta (`a`).
 
 ## Ejecutar en tu computadora
 
