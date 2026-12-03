@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="DengueCast: pronóstico de dengue por distrito para Piura, Tumbes y Lambayeque, con su evidencia.">
+  <title>DengueCast · Explorador territorial de dengue</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/denguecast.css?v=20261203.30">
+</head>
+<body class="app-loading">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-mosquito" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M14.5 16.5 5 7"/><path d="M21 22.5c-3-7-1-13.5 4.5-16 2 6.5-.5 12-4.5 16Z"/><path d="M22.5 21c7-3 13.5-1 16 4.5-6.5 2-12-.5-16-4.5Z"/><path d="M18 22l-7 4-2 8M19.5 24.5l-3 8 1 8M23 25l1 7 6 6"/><path d="M21 23l12.5 12.5" stroke-width="5.5"/></g><circle cx="16.8" cy="18.8" r="3.6" fill="currentColor"/><path d="M24.2 26.2l1.6 1.6M27.7 29.7l1.6 1.6M31.2 33.2l1.3 1.3" style="stroke:var(--stripe,#fff)" stroke-width="1.6" stroke-linecap="round"/></symbol></svg>
+
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="#inicio" aria-label="DengueCast, ir al inicio"><img class="brand-mark" src="assets/img/icono-dengue.png" alt="" width="36" height="36"><strong>DengueCast</strong><small>Costa norte del Perú</small></a>
+    <nav class="top-nav" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><button type="button" data-open-tab="mapa">Mapa</button><button type="button" data-open-tab="resumen">Más afectados</button><button type="button" data-open-tab="pronostico">Pronóstico</button><button type="button" data-open-tab="analitica">Analítica</button><button type="button" data-open-tab="historial">Historial</button><button type="button" data-open-tab="modelo">Evidencia</button></nav>
+    <div class="header-actions"><span id="runtime-status" class="runtime-status is-checking" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="runtime-status-label">Verificando servicio</span></span><button id="text-size" class="icon-button" type="button" aria-label="Aumentar tamaño del texto" title="Aumentar texto">A<sup>+</sup></button><button id="contrast" class="icon-button" type="button" aria-pressed="false" aria-label="Activar alto contraste" title="Alto contraste">◐</button><button type="button" class="nav-cta" data-open-tab="mapa">Ver el mapa</button></div>
+  </div></header>
+
+  <main id="contenido" tabindex="-1" aria-busy="true">
+    <section id="inicio" class="banner" data-page="inicio" aria-labelledby="hero-title">
+      <div class="shell banner-grid">
+        <div class="banner-copy">
+          <p class="banner-kicker">Pronóstico de dengue · Piura, Tumbes y Lambayeque</p>
+          <h1 id="hero-title">Detecta dónde conviene mirar primero.</h1>
+          <p class="banner-lede">Casos esperados por distrito, de 1 a 4 semanas antes, con sus motivos y su evidencia.</p>
+          <div class="banner-actions"><a class="btn btn-light" href="#explorar">Explorar el territorio</a><button class="btn btn-ghost" type="button" data-open-tab="modelo">Cómo se calculó</button></div>
+          <p class="banner-meta"><span class="data-state"><i aria-hidden="true"></i><span id="header-cutoff">Cargando datos…</span></span></p>
+        </div>
+        
+      </div>
+      <div class="shell banner-figures" aria-label="Alcance del proyecto">
+        <p><strong>1–4</strong><span>semanas de anticipación</span></p>
+        <p><strong id="hero-map-count">103</strong><span>distritos con casos y mapa</span></p>
+        <p><strong>2020–2025</strong><span>años de prueba</span></p>
+        <p><strong>3</strong><span>departamentos</span></p>
+      </div>
+    </section>
+
+    <section id="funcionalidades" class="shell features" data-page="inicio" aria-labelledby="features-title">
+      <div class="steps-head"><p class="eyebrow">Cómo usarlo</p><h2 id="features-title">En tres pasos sabes cómo actuar</h2></div>
+      <ol class="steps">
+        <li><span class="step-num">01</span><strong>Elige un lugar y una semana</strong><p>Departamento, provincia o distrito, y la semana de corte.</p></li>
+        <li><span class="step-num">02</span><strong>Mira el riesgo y sus motivos</strong><p>Nivel, casos esperados y por qué.</p></li>
+        <li><span class="step-num">03</span><strong>Decide qué hacer</strong><p>Cada nivel trae una acción sugerida.</p></li>
+      </ol>
+      <a class="btn steps-cta" href="#explorar">Empezar por el paso 1</a>
+      <div class="features-intro"><h3>Qué puedes hacer</h3><p>Decidir dónde enviar brigadas, pruebas o mensajes, y saber en qué se apoya esa decisión.</p></div>
+      <ol class="feature-list"><li><button type="button" class="feature-card" data-open-tab="mapa"><img class="feature-shot" src="assets/img/vista-mapa.jpg" alt="" width="900" height="570" loading="lazy"><span class="feature-tag">01 · Mapa</span><strong>El riesgo de cada distrito</strong><span class="feature-text">Nivel, casos esperados y qué hacer.</span></button></li><li><button type="button" class="feature-card" data-open-tab="resumen"><img class="feature-shot" src="assets/img/vista-prioridades.jpg" alt="" width="900" height="570" loading="lazy"><span class="feature-tag">02 · Prioridades</span><strong>Los lugares más afectados</strong><span class="feature-text">Los 20 distritos con más casos esperados.</span></button></li><li><button type="button" class="feature-card" data-open-tab="pronostico"><img class="feature-shot" src="assets/img/vista-pronostico.jpg" alt="" width="900" height="570" loading="lazy"><span class="feature-tag">03 · Pronóstico</span><strong>Previsto frente a ocurrido</strong><span class="feature-text">Por provincia, 2020–2025, con su rango.</span></button></li><li><button type="button" class="feature-card" data-open-tab="analitica"><img class="feature-shot" src="assets/img/vista-analitica.jpg" alt="" width="900" height="570" loading="lazy"><span class="feature-tag">04 · Analítica</span><strong>Doce lecturas del riesgo</strong><span class="feature-text">Territorio, tiempo y desempeño del modelo.</span></button></li><li><button type="button" class="feature-card" data-open-tab="modelo"><img class="feature-shot" src="assets/img/vista-evidencia.jpg" alt="" width="900" height="570" loading="lazy"><span class="feature-tag">05 · Evidencia</span><strong>De dónde sale cada cifra</strong><span class="feature-text">Métodos, fuentes y límites.</span></button></li></ol>
+    </section>
+
+<section class="shell source-strip" data-page="inicio" aria-label="Estado de las fuentes"><div><span class="source-icon cases" aria-hidden="true"></span><strong>Casos</strong><small id="status-cases">MINSA · hasta 2025</small></div><div><span class="source-icon climate" aria-hidden="true"></span><strong>Clima</strong><small id="status-climate">ERA5 y PISCO</small></div><div><span class="source-icon model" aria-hidden="true"></span><strong>Método</strong><small id="status-method">Provincial validado</small></div><div><span class="source-icon context" aria-hidden="true"></span><strong id="status-context-label">Contexto 2026</strong><small id="status-context">Chulucanas, separado</small></div></section>
+
+    <section class="shell notice" id="data-notice" role="status" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2Zm0 6.5c.7 0 1.2.5 1.2 1.2v4.8c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2V9.7c0-.7.5-1.2 1.2-1.2Zm0 10.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg><div><strong id="notice-title"></strong><span id="notice-text"></span></div></section>
+    <div class="shell runtime-note" id="runtime-note" role="status" hidden><span class="runtime-note-icon" aria-hidden="true">↺</span><div><strong>Modo local activo</strong><span>La API no respondió; los datos incluidos siguen disponibles.</span></div><button type="button" id="retry-backend">Reintentar</button></div>
+
+    <section id="explorar" class="shell filter-bar" data-page="explorar" aria-labelledby="filter-title">
+      <div class="filter-heading"><div><p class="eyebrow">Explorador</p><h2 id="filter-title">Elige un lugar y una semana</h2></div><button type="button" class="text-button" id="reset-territory">Restablecer</button></div>
+      <div class="territory-grid"><label><span>Departamento</span><select id="dept-select" aria-label="Departamento"></select></label><label><span>Provincia</span><select id="prov-cascade" aria-label="Provincia"></select></label><label><span>Distrito</span><select id="dist-select" aria-label="Distrito"></select></label></div>
+      <div class="time-grid"><label class="cut-control"><span>Semana de corte: <b id="cut-label"></b></span><input id="cut" type="range" min="0" max="0" value="0"></label><fieldset><legend>Anticipación</legend><div class="segment" id="horizon"><button type="button" data-h="1">1 semana</button><button type="button" data-h="2" class="active">2 semanas</button><button type="button" data-h="3">3 semanas</button><button type="button" data-h="4">4 semanas</button></div></fieldset></div>
+      <details class="presets-disclosure"><summary>Comparar momentos históricos</summary><div class="presets" id="presets"></div></details><p class="filter-summary" id="cut-summary" aria-live="polite"></p>
+    </section>
+
+    <nav class="shell app-nav" data-page="explorar" aria-label="Vistas del explorador"><div role="tablist" aria-label="Vistas de DengueCast"><button role="tab" id="tab-mapa" aria-controls="p-mapa" data-tab="mapa" aria-selected="true">Territorio</button><button role="tab" id="tab-resumen" aria-controls="p-resumen" data-tab="resumen" aria-selected="false" tabindex="-1">Más afectados</button><button role="tab" id="tab-pronostico" aria-controls="p-pronostico" data-tab="pronostico" aria-selected="false" tabindex="-1">Pronóstico</button><button role="tab" id="tab-analitica" aria-controls="p-analitica" data-tab="analitica" aria-selected="false" tabindex="-1">Analítica</button><button role="tab" id="tab-historial" aria-controls="p-historial" data-tab="historial" aria-selected="false" tabindex="-1">Historial</button><button role="tab" id="tab-modelo" aria-controls="p-modelo" data-tab="modelo" aria-selected="false" tabindex="-1">Evidencia</button></div></nav>
+    <div class="shell error-panel" id="app-error" role="alert" hidden></div>
+
+    <div class="shell startup-state" id="startup-state" role="status" aria-live="polite"><span class="startup-spinner" aria-hidden="true"></span><span>Preparando mapa y métricas…</span></div>
+    <div class="shell app-panels" data-page="explorar">
+      <section id="p-mapa" role="tabpanel" aria-labelledby="tab-mapa" data-panel="mapa"><div class="section-heading"><div><p class="eyebrow">Territorio</p><h2>Mapa y ficha del territorio</h2></div><span class="context-pill" id="map-context"></span></div><div class="method-banner" id="method-banner"><strong>Pronóstico distrital validado</strong><span>Elige un distrito para ver su pronóstico.</span></div><div class="map-layout"><div class="map-box"><svg id="map" role="img" aria-label="Mapa de distritos de Piura, Tumbes y Lambayeque"></svg><div class="legend-lv" id="map-legend"></div><p class="microcopy" id="map-note"></p></div><aside class="detail" id="detail" aria-live="polite"></aside></div></section>
+
+      <section id="p-resumen" role="tabpanel" aria-labelledby="tab-resumen" data-panel="resumen" hidden><div class="section-heading"><div><p class="eyebrow">Prioridades</p><h2>¿Cuáles son los lugares más afectados?</h2><p class="prio-sub" id="prio-sub">Ordenados por nivel de riesgo y probabilidad de alarma.</p></div><span class="mini-tag tag-forecast" id="resumen-tag">Prueba 2020–2025</span></div><figure class="topbars"><figcaption id="topbars-cap">Casos esperados</figcaption><ol id="top3" aria-label="Los cinco lugares más afectados"></ol></figure><div class="kpi-grid" id="kpis"></div><div class="summary-layout"><article class="card"><div class="card-heading"><div><h3>Los 20 más afectados</h3><p>Toca una fila para verla en el mapa.</p></div></div><div class="table-wrap"><table><thead><tr><th>Distrito</th><th>Provincia</th><th>Casos esperados (rango)</th><th>Prob. alarma</th><th>Prob. brote</th><th>Nivel</th><th>Observado*</th></tr></thead><tbody id="ranking"></tbody></table></div><p class="microcopy">*Solo en semanas ya ocurridas.</p></article><article class="card context-card" id="contexto-2026"><div class="card-heading"><div><p class="eyebrow">Observación separada</p><h3>Contexto observado 2026</h3></div></div><div id="context-2026-body"><p class="empty-copy">Cargando el contexto disponible…</p></div></article></div></section>
+
+      <section id="p-pronostico" role="tabpanel" aria-labelledby="tab-pronostico" data-panel="pronostico" hidden><div class="section-heading"><div><p class="eyebrow">Prueba 2020–2025</p><h2>Pronóstico frente a lo observado</h2></div><label class="compact-select"><span>Provincia</span><select id="prov-select"></select></label></div><div class="kpi-grid kpi-grid-compact" id="fc-kpis"></div><article class="card"><div class="card-heading"><div><h3 id="fc-title"></h3><p>Observado, pronóstico, rango P10–P90 y semana elegida.</p></div></div><div id="fc-chart" class="chart chart-tall"></div><details class="chart-data"><summary>Leer los valores del gráfico</summary><div id="fc-chart-table"></div></details></article></section>
+
+      <section id="p-analitica" role="tabpanel" aria-labelledby="tab-analitica" data-panel="analitica" hidden><div class="section-heading"><div><p class="eyebrow">Analítica</p><h2>Doce lecturas para entender el riesgo</h2></div><span class="context-pill">Mismos filtros del mapa</span></div><div class="analytics-tabs" role="group" aria-label="Filtrar lecturas por tema"><button type="button" class="active" data-analytic="territorio" aria-pressed="true">Territorio</button><button type="button" data-analytic="tiempo" aria-pressed="false">Tiempo</button><button type="button" data-analytic="modelo" aria-pressed="false">Modelo</button></div><div id="analytics-grid" class="analytics-grid"></div><button type="button" id="analytics-more" class="outline-action" aria-expanded="false">Ver las 12 lecturas</button></section>
+
+      <section id="p-historial" role="tabpanel" aria-labelledby="tab-historial" data-panel="historial" hidden><div class="section-heading"><div><p class="eyebrow">Serie notificada</p><h2>Historial de casos</h2></div><span class="mini-tag tag-real">Observado · MINSA</span></div><article class="card"><div class="card-heading"><div><h3 id="hist-title"></h3><p>Casos confirmados y probables por año.</p></div></div><div id="hist-chart" class="chart chart-tall"></div><div class="table-wrap"><table><thead><tr><th>Año</th><th>Casos</th><th>Variación</th></tr></thead><tbody id="hist-table"></tbody></table></div></article></section>
+
+      <section id="p-modelo" role="tabpanel" aria-labelledby="tab-modelo" data-panel="modelo" hidden><div class="section-heading"><div><p class="eyebrow">Evidencia</p><h2>Modelo, fuentes y límites</h2></div><span class="mini-tag tag-real">Evidencia reproducible</span></div><div id="rain-warning"></div><div class="kpi-grid kpi-grid-compact" id="model-kpis"></div><div class="evidence-layout"><article class="card"><div class="card-heading"><div><h3>Comparación de métodos provinciales</h3><p>Error absoluto medio en la prueba final. Menor es mejor.</p></div></div><div id="model-bars"></div></article><article class="card source-status"><div class="card-heading"><h3>Vigencia de las fuentes</h3></div><div id="source-status-list"></div><div class="update-box"><div class="update-head"><strong>Actualizar</strong><span class="caveat" id="update-mode">Requiere el servidor local</span></div><button type="button" class="update-action" id="update-run" disabled>Actualizar casos, clima, océano y pronóstico</button><label class="update-action upload-label">Cargar casos semanales (CSV)<input type="file" id="cases-file" accept=".csv,text/csv" disabled></label><p class="microcopy">Columnas: ubigeo, ano, semana, casos · <a href="data/plantilla_casos_semanales.csv" download>plantilla</a> · <a href="data/distritos_validos.csv" download>ubigeos</a></p><p class="microcopy" id="update-status" role="status" aria-live="polite"></p></div></article></div><article class="card district-proof-card"><div class="card-heading"><div><p class="eyebrow">Prueba distrital</p><h3>Método distrital y su desempeño</h3></div><span class="mini-tag tag-forecast">Evaluación histórica</span></div><div id="district-method-evidence"><p class="empty-copy">Cargando la evaluación distrital…</p></div></article><div class="dashboard-grid"><article class="card"><div class="card-heading"><h3>Qué todavía limita su uso</h3></div><ul class="check-list caution-list" id="limits"></ul></article><article class="card"><div class="card-heading"><h3>Fuentes</h3></div><div class="source-list" id="sources"></div></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-levels" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="shell footer-top">
+      <div class="footer-brand"><img class="brand-mark" src="assets/img/icono-dengue.png" alt="" width="36" height="36"><strong>DengueCast</strong><p>Pronóstico de dengue por distrito para Piura, Tumbes y Lambayeque, con una a cuatro semanas de anticipación.</p></div>
+      <nav class="footer-col" aria-label="Explorar"><h2>Explorar</h2><button type="button" data-open-tab="mapa">Mapa</button><button type="button" data-open-tab="resumen">Más afectados</button><button type="button" data-open-tab="pronostico">Pronóstico</button><button type="button" data-open-tab="analitica">Analítica</button><button type="button" data-open-tab="historial">Historial</button></nav>
+      <nav class="footer-col" aria-label="El proyecto"><h2>El proyecto</h2><a href="#funcionalidades">Cómo usarlo</a><button type="button" data-open-tab="modelo">Evidencia y fuentes</button><a href="#inicio">Inicio</a></nav>
+      <div class="footer-col"><h2>Datos</h2><ul><li>Casos: CDC · MINSA</li><li>Clima: ERA5, PISCO y SENAMHI</li><li>El Niño: NOAA (ICEN)</li><li>Límites: INEI 2007</li></ul></div>
+    </div>
+    <div class="shell footer-bottom"><p>Proyecto académico de apoyo a la decisión.</p><p id="footer-note"></p></div>
+  </footer><noscript><p class="shell noscript">Activa JavaScript para explorar los datos.</p></noscript>
+  <script>(function(){var h=document.querySelector('.site-header'),r=document.documentElement;if(!h)return;function size(){r.style.setProperty('--hdr',h.offsetHeight+'px')}function scroll(){var b=document.querySelector('.banner');h.classList.toggle('is-scrolled',!b||b.getBoundingClientRect().bottom<=h.offsetHeight)}size();scroll();addEventListener('resize',size);addEventListener('scroll',scroll,{passive:true})})();</script>
+  <script src="data/datos.js?v=20261203.2"></script><script src="data/distrital_v2.js?v=20261203.2"></script><script src="data/distrital_v3.js?v=20261203.2"></script><script src="assets/js/app.js?v=20261203.2"></script><script src="assets/js/ux2026.js?v=20261203.10"></script><script src="assets/js/efectos.js?v=20261203.9"></script>
+</body>
+</html>
